@@ -41,3 +41,13 @@ Never guess outside the rules."
 NF_999120 with description chlorine residual test kit should give no part and not_carried"
 - assistant_response_summary: "Verified match_line for NF-220420 returning RL179507 via cross_reference and NF_999120 with chlorine residual test kit returning no part with not_carried."
 - files_affected: ".chat-history/log.md"
+---
+- timestamp: "2026-12-14T20:31:28.630-08:00"
+- user_prompt: "Create extract.py using the Anthropic Python SDK (API from key environment, model from config.MODEL, temperature 0) which turns customer RFQ intro structured line items for an industrial parts distributor and forces a single tool call, record-rfq, with a fixed system prompt. The tool returns the customer name, sender email, non-item rows (delivery notes and similar), and a list of lines. Each line has the text as written, part number if literally written, description, quantity, unit, unresolvable marker, flags and a note. extract(text) returns (meta, items, usage). each line is validated separately against ExtractedLine. A line that fails stays in its original position as raw data plus the error so order is kept and one bad line doesn't kill the RFQ. Usage is the input and output token counts."
+- assistant_response_summary: "Created extract.py with an Anthropic record-rfq tool call, fixed system prompt, ExtractedLine validation per line, preserved invalid-line errors, and input/output usage counts."
+- files_affected: "extract.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T20:39:49.216-08:00"
+- user_prompt: "Create run_pipeline.py. It reads each file in rfqs/ with read_rfq and writes outputs/<stem>.json. Stubs and extract failures become a single flagged line (stub or extractions_failed) with needs_review true. Otherwise each extracted line is numbered in order and matched with match_line. Unresolvable lines skip matching and get needs_human_review and confidence 0. Missing units fall back to the product's unit from products.csv, and missing quantities get missing_quantity. Lines that failed validation keep their position as unparseable. A line needs review if confidence is below THRESHOLD, it has any flag, no part number, or a null quantity. The customer is fuzzy-matched with difflib (falling back to the email domain), and customer_id is set only on a strong match. It prints a per-RFQ summary and total tokens."
+- assistant_response_summary: "Created run_pipeline.py to read RFQs, produce JSON outputs, stub/extraction-failure lines, validate and match extracted lines, add missing quantity/unit handling, fuzzy-match customers, and print token summaries."
+- files_affected: "run_pipeline.py, .chat-history/log.md"
