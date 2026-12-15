@@ -1,0 +1,67 @@
+{
+  "threshold": 0.8,
+  "extraction_accuracy": 0.0,
+  "match_precision": 0.0,
+  "match_recall": 0.0,
+  "additional_metrics": {
+    "expected_flag_hits": {
+      "needs_human_review": 0,
+      "not_carried": 0,
+      "discontinued_replaced": 0
+    },
+    "customer_id_accuracy": 0.0,
+    "auto_accepted": 0,
+    "auto_accepted_correct": 0,
+    "per_rfq_line_counts": {
+      "rfq_01_email": {
+        "expected_lines": 5,
+        "output_lines": 1
+      },
+      "rfq_02_clearwater": {
+        "expected_lines": 6,
+        "output_lines": 1
+      },
+      "rfq_03_tricounty": {
+        "expected_lines": 8,
+        "output_lines": 1
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.5,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.95,
+        "auto_accepted_precision": 0.0,
+        "coverage": 0.0
+      }
+    ]
+  }
+}

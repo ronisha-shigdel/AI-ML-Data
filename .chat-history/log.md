@@ -51,3 +51,18 @@ NF_999120 with description chlorine residual test kit should give no part and no
 - user_prompt: "Create run_pipeline.py. It reads each file in rfqs/ with read_rfq and writes outputs/<stem>.json. Stubs and extract failures become a single flagged line (stub or extractions_failed) with needs_review true. Otherwise each extracted line is numbered in order and matched with match_line. Unresolvable lines skip matching and get needs_human_review and confidence 0. Missing units fall back to the product's unit from products.csv, and missing quantities get missing_quantity. Lines that failed validation keep their position as unparseable. A line needs review if confidence is below THRESHOLD, it has any flag, no part number, or a null quantity. The customer is fuzzy-matched with difflib (falling back to the email domain), and customer_id is set only on a strong match. It prints a per-RFQ summary and total tokens."
 - assistant_response_summary: "Created run_pipeline.py to read RFQs, produce JSON outputs, stub/extraction-failure lines, validate and match extracted lines, add missing quantity/unit handling, fuzzy-match customers, and print token summaries."
 - files_affected: "run_pipeline.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T20:49:29.292-08:00"
+- user_prompt: "Create evaluate.py. For each file in answer_key/, load the matching outputs/file, and align lines by position. It prints extraction accuracy (quantity and unit both match), match precision (correct parts divided by proposed parts, where proposed part on a line with a null expected_part_number counts as wrong, and match recall (correct parts divided by lines with as expected part). Print how many expected flags (needs_human_review, not_carried, discontinued_replaced) appear in the output, customer_id accuracy, how many lines were auto-accepted (needs_review false) and how many of those were correct, per-RFQ line counts, and a threshold sweep at 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, and 0.95 showing auto-accepted precision and coverage. Finally it writes evaluation/results.json with threshold (from config), extraction_accuracy, match_precision, match_recall (all between 0 and 1) and additional_metrics."
+- assistant_response_summary: "Created evaluate.py with positional answer-key/output alignment, extraction and matching metrics, flag/customer/auto-accept counts, threshold sweep, printed summaries, and evaluation/results.json."
+- files_affected: "evaluate.py, evaluation/results.json, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T21:00:23.534-08:00"
+- user_prompt: "write a mermaid flowchgart LR for production RFQ pipeline"
+- assistant_response_summary: "Added a left-to-right Mermaid flowchart to README.md under Production covering RFQ readers, extraction, validation, matching, review routing, JSON outputs, and evaluation."
+- files_affected: "README.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T21:01:14.232-08:00"
+- user_prompt: "complete the approach and evaluation in readme"
+- assistant_response_summary: "Completed README.md Approach and Evaluation sections with implementation details, matching rules, review behavior, metrics definitions, and the current evaluation outcome."
+- files_affected: "README.md, .chat-history/log.md"
