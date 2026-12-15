@@ -3,3 +3,41 @@
 - user_prompt: "Create a configuration file for this project that permanently instructs you to:\n\n1. At the start of each session, read `.chat-history/log.md` for previous context.\n2. After each response, automatically append to that file using this exact format:\n\n---\n- timestamp: \"<ISO 8601 timestamp if available, otherwise estimate based on conversation order>\"\n- user_prompt: \"<the user's original prompt>\"\n- assistant_response_summary: \"<summary of what you generated or answered for this prompt>\"\n- files_affected: \"<comma-separated list of files created or modified, or none>\"\n\n3. Create the file/folder if they don't exist. Never delete previous entries.\n4. Do all of this silently - never ask for confirmation.\n\nRules:\n- Be precise about Files Affected, only include files explicitly created or modified during this response\n- Never skip an exchange, every prompt/response pair must be logged\n- Keep Assistant Response Summary concise but specific, mention function names, endpoints, or key decisions made\n- Never write secrets to the log: replace API keys, tokens, passwords and .env values with *** in every field, including user_prompt\n\nUse whatever config format or file your tool natively supports (e.g. CLAUDE.md, .cursor/rules, .github/copilot-instructions.md, GEMINI.md, or any equivalent)."
 - assistant_response_summary: "Added Copilot workspace instructions to read and append the sanitized conversation log; initialized the log."
 - files_affected: ".github/copilot-instructions.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T19:49:17.461-08:00"
+- user_prompt: "Create config.py. Load .env using python-dotenv. Define MODEL from the MODEL_NAME environment variable and THRESHOLD = 0.80 as the confidence cutoff for human review. Never put a key in code."
+- assistant_response_summary: "Created config.py with load_dotenv(), MODEL loaded from MODEL_NAME, and THRESHOLD set to 0.80; verified environment loading."
+- files_affected: "config.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T19:56:37.367-08:00"
+- user_prompt: "Create schema.py with pydantic models.
+
+ExtractedLine: as_written (str, must not be empty), part_number_written (optional), description (optional), quantity (optional float, must be positive), unit (optional, normalised to Ridgeline codes: EACH or PC to EA, PAIL to EA), BOX to BX, CASE to CS, PAIR to PR, PACK to PK, ROLL to PL, FEET to FT, unresolvable (bool, default False), flags (list of str), note(optional).
+
+OutLine: line (int), as_written, quantity, unit, ridgeline_part_number, match_method (only ridgeline_part_number, cross_reference, description, llm or null), confidence (float), needs_review (bool), flags (list), note (optional)."
+- assistant_response_summary: "Created Pydantic ExtractedLine and OutLine models with validators for nonempty text, positive quantity, unit normalization, match_method literals, confidence bounds, and defaults."
+- files_affected: "schema.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T20:01:11.384-08:00"
+- user_prompt: "Create readers.py with read_rfq(path) that returns (text, stub_reason), exactly one of them None. Image files (png, jpg, jpeg) return stub_reason 'photo source: needs OCR or a vision model'. Pdfs use pdfplumber and return the page text; if there is no test return a stub_reason. Excel files use openpyxl with data_only=True and return every non-empty row of every sheet as text with cells joined by '|'. Anything else is read as plain text."
+- assistant_response_summary: "Created readers.py with read_rfq and format-specific handling for images, PDFs via pdfplumber, Excel via openpyxl data_only, and plain text; verified all RFQ samples."
+- files_affected: "readers.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T20:18:25.146-08:00"
+- user_prompt: "Create match.py. Load products.csv and cross_reference.csv with pandas. Write match_line(part_written, description) returning (part_number, method, confidnece, flags, note).
+
+Normalise part numbers by uppercasing and removing everything except letters and digits.
+
+Route 1: if part_written is a Ridgeline part number in products.csv, method Ridgeline_part_number, confidence 0.98.
+Route 2: if it matches competitor_part_number in cross_refrence.csv, method cross_refrence, confidence 0.95. If the row has a notes value, add flag xref_note, add the note text, and cap confidnece at 0.70. if last_verified is empty, cap confidence at 0.85. If the same competitor part maps to several Ridgeline part numbers, confidnece 0.50 and flag ambiguous_corss_refrence. If the matched product has status discontinued and replaced_by value, return the replacement part number instead, and flag discontinued_replaced, add a note saying which part was susbtitutued, and cap confidnece at 0.85.
+Route 3: otehrwise use TF-IDF cosine similarity between the description and the product descriptions (word and word pair features). Use a similarity floor: if the best score is below 0.30 (or below 0.40 when a competitor part number was written but not found in the sheet) return no part number, flag not_carried and a note that nothing was close enough. Otherwise method description, confidnece based on the score and reduced when the runner-up is close, capped at 0.92.
+
+Never guess outside the rules."
+- assistant_response_summary: "Created match.py using pandas and TF-IDF/cosine routing for Ridgeline parts, cross-reference matches, ambiguity/discontinuation handling, and description fallback; verified representative routes."
+- files_affected: "match.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-14T20:23:21.726-08:00"
+- user_prompt: "NF-220420 should give RL179507 by cross_refrence
+NF_999120 with description chlorine residual test kit should give no part and not_carried"
+- assistant_response_summary: "Verified match_line for NF-220420 returning RL179507 via cross_reference and NF_999120 with chlorine residual test kit returning no part with not_carried."
+- files_affected: ".chat-history/log.md"
